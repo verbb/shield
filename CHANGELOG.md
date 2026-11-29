@@ -3,7 +3,7 @@
 ## Unreleased
 
 ### Changed
-- Guest Entries mappings now use `{fieldHandle}` tokens for the entry title and custom field values. Dot paths such as `{author.email}`, Twig and other entry properties in these mappings no longer send content to Akismet.
+- Guest Entries mappings now use `{fieldHandle}` tokens for the entry title and plain-value custom fields such as Plain Text, Email and Number. Rich text, Dropdown and Radio Buttons fields, dot paths such as `{author.email}`, Twig and other entry properties in these mappings no longer send content to Akismet.
 
 ### Fixed
 - Fixed a template injection vulnerability.

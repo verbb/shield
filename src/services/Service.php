@@ -12,7 +12,6 @@ use craft\base\Model;
 
 use yii\base\InvalidConfigException;
 use yii\base\UserException;
-use yii\db\QueryInterface;
 
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
@@ -385,9 +384,6 @@ class Service extends Component
 
             if (is_scalar($value) || $value === null) {
                 $values[$name] = $value;
-            } elseif (is_object($value) && method_exists($value, '__toString') && !$value instanceof QueryInterface) {
-                // Rich text and option values cast to their content. Relation queries would serialize the whole query.
-                $values[$name] = (string)$value;
             }
         }
 

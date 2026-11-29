@@ -49,7 +49,7 @@ To setup Shield to protect your guest entries, the following hidden fields must 
 
 These fields need to be defined so that **Shield** knows what attributes to look for in the **guest entry** in order to prepare the data to pass along to Akismet for validation.
 
-When the form is submitted and the **Guest Entry** is validated, the entry will be handed to **Shield** which will then grab the `shield[emailField|authorField|contentField]` values containing **twig** placeholders which will then be **replaced** by attribute values found in the [EntryModel](http://buildwithcraft.com/docs/templating/entrymodel)
+When the form is submitted and the **Guest Entry** is validated, the entry will be handed to **Shield** which will then grab the `shield[emailField|authorField|contentField]` values and replace each `{fieldHandle}` token with the entry’s title or the value of that custom field. Dot paths such as `{author.email}` and Twig aren’t supported in these values.
 
 _Note that the `emailField` and `authorField` are not required._
 

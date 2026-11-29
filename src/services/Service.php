@@ -6,8 +6,9 @@ use verbb\shield\enums\CommentType;
 use verbb\shield\models\Log;
 
 use Craft;
-use craft\base\Model;
 use craft\base\Component;
+use craft\base\Element;
+use craft\base\Model;
 
 use yii\base\InvalidConfigException;
 use yii\base\UserException;
@@ -23,7 +24,7 @@ class Service extends Component
     // Constants
     // =========================================================================
 
-    const ENDPOINT = 'rest.akismet.com/1.1';
+    public const ENDPOINT = 'rest.akismet.com/1.1';
 
 
     // Properties
@@ -339,8 +340,10 @@ class Service extends Component
     protected function renderObjectFields(array $fields, $object): array
     {
         try {
+            $fieldValues = $this->_getTokenFieldValues($object);
+
             foreach ($fields as $field => $value) {
-                $fields[$field] = Craft::$app->getView()->renderObjectTemplate($value, $object);
+                $fields[$field] = $this->_renderTokens(is_scalar($value) ? (string)$value : '', $fieldValues);
             }
         } catch (Exception $e) {
             Shield::error($e);
@@ -349,5 +352,57 @@ class Service extends Component
         }
 
         return $fields;
+    }
+
+
+    // Private Methods
+    // =========================================================================
+
+    private function _getTokenFieldValues($object): array
+    {
+        // Element metadata and service getters are not submitted form fields.
+        if ($object instanceof Element) {
+            $names = ['title'];
+            $fieldLayout = $object->getFieldLayout();
+
+            if ($fieldLayout) {
+                foreach ($fieldLayout->getFields() as $field) {
+                    $names[] = $field->handle;
+                }
+            }
+        } elseif ($object instanceof Model) {
+            // The form model's validation scenario defines its accepted inputs.
+            $names = $object->safeAttributes();
+        } else {
+            return [];
+        }
+
+        $values = [];
+
+        foreach ($names as $name) {
+            $value = $object->$name;
+
+            if (is_scalar($value) || $value === null) {
+                $values[$name] = $value;
+            }
+        }
+
+        return $values;
+    }
+
+    private function _renderTokens(string $template, array $values): string
+    {
+        // Mappings are posted by the visitor, so only replace `{handle}` tokens and never evaluate them as Twig.
+        $result = preg_replace_callback('/(?<!\{)\{([a-zA-Z0-9_]+)\}(?!\})/', function(array $matches) use ($values): string {
+            $value = $values[$matches[1]] ?? null;
+
+            if (is_bool($value)) {
+                return $value ? '1' : '0';
+            }
+
+            return is_scalar($value) ? (string)$value : '';
+        }, $template);
+
+        return trim($result ?? '');
     }
 }

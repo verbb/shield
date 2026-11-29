@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- Guest Entries mappings now support `{fieldHandle}` tokens for the entry title and plain custom field values. Twig expressions and other entry properties are no longer supported in these mappings.
+
+### Fixed
+- Fix a template injection vulnerability.
+
 ## 2.0.1 - 2022-09-08
 
 ### Fixed

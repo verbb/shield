@@ -7,7 +7,7 @@
 - Dynamic form mappings now support `{fieldHandle}` tokens from scalar form fields. Twig expressions and non-form properties are no longer supported in these mappings.
 
 ### Fixed
-- Fix a template injection vulnerability.
+- Fix a template injection vulnerability. ([GHSA-gmg8-h9wp-gvph](https://github.com/verbb/shield/security/advisories/GHSA-gmg8-h9wp-gvph))
 
 ## 3.0.3 - 2024-10-09
 

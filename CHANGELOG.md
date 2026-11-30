@@ -6,7 +6,7 @@
 - Guest Entries mappings now use `{fieldHandle}` tokens for the entry title and plain-value custom fields such as Plain Text, Email and Number. Rich text, Dropdown and Radio Buttons fields, dot paths such as `{author.email}`, Twig and other entry properties in these mappings no longer send content to Akismet.
 
 ### Fixed
-- Fixed a template injection vulnerability.
+- Fixed a template injection vulnerability. ([GHSA-gmg8-h9wp-gvph](https://github.com/verbb/shield/security/advisories/GHSA-gmg8-h9wp-gvph))
 
 ## 2.0.1 - 2022-09-08
 

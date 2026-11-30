@@ -49,7 +49,7 @@
 ## 4.0.6 - 2026-09-23
 
 ### Changed
-- Resolve spam-check field tokens from submitted data without evaluating Twig.
+- Resolve spam-check field tokens from submitted data without evaluating Twig. ([GHSA-gmg8-h9wp-gvph](https://github.com/verbb/shield/security/advisories/GHSA-gmg8-h9wp-gvph))
 
 ## 4.0.5 - 2026-09-14
 

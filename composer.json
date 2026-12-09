@@ -47,5 +47,8 @@
         "handle": "shield",
         "changelogUrl": "https://raw.githubusercontent.com/verbb/shield/craft-5/CHANGELOG.md",
         "class": "verbb\\shield\\Shield"
+    },
+    "config": {
+        "sort-packages": true
     }
 }

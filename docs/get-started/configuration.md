@@ -2,13 +2,13 @@
 
 You can customise Shield’s settings using a PHP configuration file. This is optional: each setting has a default, so you only need to include the values you want to change.
 
-To override a setting, create `shield.php` in your Craft project’s `/config` directory and return an array of setting names and values. For example, the following will enable submission logging:
+To override a setting, create `shield.php` in your Craft project’s `/config` directory and return an array of setting names and values. For example, the following will set your Akismet API key from an environment variable:
 
 ```php
 <?php
 
 return [
-    'logSubmissions' => true,
+    'akismetApiKey' => getenv('AKISMET_API_KEY'),
 ];
 ```
 
@@ -21,7 +21,7 @@ All other settings keep their defaults. Add any further settings you want to cha
 
 **Type:** `string` · **Default:** `''`
 
-The API key for Akismet.
+The API key for Akismet. Shield can’t catch spam until you set this. There’s no settings screen for it in the control panel, so add the key to `shield.php` as shown in the opening example.
 :::
 
 ::: reference
@@ -37,7 +37,7 @@ The origin URL for Akismet.
 
 **Type:** `bool` · **Default:** `false`
 
-Whether to log submissions.
+Whether to log each submission Shield checks, so you can review them in Shield’s section of the control panel. Logs include the name, email address and content that was submitted.
 :::
 
 ::: reference

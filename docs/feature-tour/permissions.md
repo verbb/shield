@@ -9,6 +9,6 @@ Shield's permissions decide who can review and tidy up its submission logs, whic
 | Access Shield | Open Shield's section of the control panel and read the submission logs. |
 | Manage submission logs | Delete individual log entries, and clear every log at once. |
 
-**Manage submission logs** works on the logs screen, so anyone given it needs **Access Shield** too. Admins have both, and Shield's settings are only available to admins.
+**Manage submission logs** works on the logs screen, so anyone given it needs **Access Shield** too. Admins have both. Shield has no settings screen, so its settings are changed in [`config/shield.php`](docs:get-started/configuration).
 
 The logs hold names, email addresses and message content from people who filled in your forms, so give **Access Shield** only to people who should see that information. Clearing the logs can't be undone, which makes **Manage submission logs** one to keep for whoever is responsible for that data. See [Configuration](docs:get-started/configuration) to turn logging on or off.

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- Fixed submissions with a blank name, email or content not being logged when submission logging is turned on.
+
 ## 4.1.0 - 2026-11-24
 
 ### Changed

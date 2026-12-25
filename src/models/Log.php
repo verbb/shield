@@ -31,7 +31,8 @@ class Log extends Model
     {
         $rules = parent::defineRules();
 
-        $rules[] = [['type', 'email', 'author', 'content'], 'required'];
+        // Submissions are still checked when their name, email or content is blank, so they need to be logged too
+        $rules[] = [['type'], 'required'];
 
         return $rules;
     }

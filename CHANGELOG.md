@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 4.1.1 - 2026-12-28
 
 ### Changed
 - Updated Plugin Kit to 2.6.2.

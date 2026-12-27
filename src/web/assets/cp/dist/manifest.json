@@ -1,12 +1,12 @@
 {
   "../../../node_modules/@verbb/plugin-kit-web/dist/components/state-panel/pk-state-panel.js": {
-    "file": "assets/pk-state-panel-C-nAVds1.js",
+    "file": "assets/pk-state-panel-6vp8Wzoi.js",
     "name": "pk-state-panel",
     "src": "../../../node_modules/@verbb/plugin-kit-web/dist/components/state-panel/pk-state-panel.js",
     "isDynamicEntry": true
   },
   "cp/src/js/shield.ts": {
-    "file": "assets/shield-CeUEzQd-.js",
+    "file": "assets/shield-CtrO3GDT.js",
     "name": "shield",
     "src": "cp/src/js/shield.ts",
     "isEntry": true,
@@ -14,7 +14,7 @@
       "../../../node_modules/@verbb/plugin-kit-web/dist/components/state-panel/pk-state-panel.js"
     ],
     "css": [
-      "assets/shield-CU7-SbbF.css"
+      "assets/shield-DIUPCMRW.css"
     ]
   }
 }

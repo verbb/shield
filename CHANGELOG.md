@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Changed
+- Updated Plugin Kit to 2.6.1.
+
 ### Fixed
 - Fixed submissions with a blank name, email or content not being logged when submission logging is turned on.
 

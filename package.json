@@ -11,9 +11,9 @@
     },
     "devDependencies": {
         "typescript": "^6.0.3",
-        "vite": "^8.3.5"
+        "vite": "^8.3.8"
     },
     "dependencies": {
-        "@verbb/plugin-kit-web": "^2.3.0"
+        "@verbb/plugin-kit-web": "^2.6.1"
     }
 }

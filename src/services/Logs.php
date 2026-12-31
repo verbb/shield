@@ -41,6 +41,7 @@ class Logs extends Component
 
         if ($runValidation && !$log->validate()) {
             Shield::info('Log not saved due to validation error.');
+
             return false;
         }
 
@@ -139,7 +140,7 @@ class Logs extends Component
             ->from(['{{%shield_logs}}']);
     }
 
-    private function _getLogRecordById(int $logId = null): ?LogRecord
+    private function _getLogRecordById(?int $logId = null): ?LogRecord
     {
         if ($logId !== null) {
             $logRecord = LogRecord::findOne(['id' => $logId]);
